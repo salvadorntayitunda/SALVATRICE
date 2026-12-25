@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SALVATEUR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎓%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>:root{--bg:#f2f4fb;--tx:#151a33;--mut:#646d8c;--card:#fff;--bd:#dde2f1;--ac:#2748c9;--ac2:#1b2f8f;--am:#f2a516;--tl:#0f9d8a;--rs:#e5484d;--vi:#7a4fe0;--vide:#fff2c2}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1226;--tx:#e8ecfa;--mut:#9aa4c6;--card:#161c38;--bd:#2a3357;--ac:#6f8bff;--ac2:#2c43b8;--vide:#5a4a10}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:4;background:linear-gradient(135deg,var(--ac2),var(--ac) 65%,#5a78f0);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 12px #0003}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand small{opacity:.8;font-size:.72rem}
+.logo{width:38px;height:38px;border-radius:11px;background:#ffffff26;display:grid;place-items:center;flex:none}
+#qui{display:flex;align-items:center;flex:none}.who{font-size:.8rem;text-align:right;line-height:1.15;margin-right:4px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{display:block;opacity:.85;font-size:.66rem}
+@media(max-width:520px){.who .nm{display:none}.who{max-width:84px}}
+section>input:not([type=file]):not([type=checkbox]){width:100%}
+.ib{background:#ffffff26;border:0;color:#fff;width:34px;height:34px;padding:0;margin:0 0 0 4px;border-radius:10px;display:inline-grid;place-items:center}
+main{max-width:920px;margin:auto;padding:12px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #1a24500f}
+h2{font-size:1rem;margin:0 0 10px;color:var(--ac);display:flex;align-items:center;gap:8px}
+input,select,button{font:inherit;padding:9px 11px;margin:3px 0;border:1px solid var(--bd);border-radius:10px;max-width:100%;background:var(--card);color:var(--tx)}
+button{background:var(--ac);border-color:var(--ac);color:#fff;cursor:pointer;font-weight:600}button.sec{background:transparent;color:var(--ac)}
+a{color:var(--ac)}.mut{color:var(--mut)}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ac2);color:#fff;padding:11px 14px;border-radius:12px;display:none;z-index:6;box-shadow:0 6px 20px #0005}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;padding:5px 9px;margin:0;border-radius:12px}
+nav button.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent)}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--bd);padding:7px 4px;text-align:center}th{color:var(--mut);font-size:.76rem;font-weight:700}td:first-child,th:first-child{text-align:left}td input{width:4.2em;text-align:center}
+.vide{background:var(--vide)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 4px #1a24500f}
+.ki{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}.kpi b{display:block;font-size:1.4rem;line-height:1.1}.kpi small{color:var(--mut);font-size:.74rem}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}.donut{width:150px;height:150px}.dn{font-size:22px;font-weight:700;fill:var(--tx)}.dl{font-size:8px;fill:var(--mut)}
+.leg div{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.85rem}.leg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.line{width:100%;max-height:180px}.line text{font-size:9px;fill:var(--mut)}
+.b{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.85rem}.b span{flex:0 0 34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b .tr{flex:1;height:12px;background:color-mix(in srgb,var(--bd) 75%,transparent);border-radius:8px;overflow:hidden}.b i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ac),#6f8bff)}.b i.ok{background:linear-gradient(90deg,var(--tl),#38d6b8)}.b i.ko{background:linear-gradient(90deg,var(--rs),#ff9195)}.b em{font-style:normal;min-width:3.9em;text-align:right;font-weight:700}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 14px}.podium>div{flex:1;max-width:150px;text-align:center;border-radius:14px 14px 0 0;padding:8px 4px;color:#fff;font-size:.78rem}.podium b{display:block;font-size:1.5rem}.podium small{opacity:.9}
+.hero{text-align:center;padding:4px 0 8px}.hero svg{width:min(250px,72%);height:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:700;background:color-mix(in srgb,var(--tl) 18%,transparent);color:var(--tl)}.pill.off{background:color-mix(in srgb,var(--rs) 18%,transparent);color:var(--rs)}
+.ecole{border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0;line-height:1.7}
+@media print{header,nav,.noprint{display:none!important}section{border:0;padding:0;box-shadow:none}body{background:#fff;color:#000;padding:0}:root{--bg:#fff;--tx:#000;--card:#fff;--bd:#555;--vide:#fff}@page{size:A4;margin:8mm}}
+.bul td,.bul th{border:1px solid var(--bd)}
+.bul table{font-size:.62rem}.bul td,.bul th{padding:1px 2px}.bul .dom td{background:var(--bd);text-align:left;font-weight:bold}.bul .st td{font-weight:bold}.bul input{width:3em;font-size:.62rem;padding:1px}.en{text-align:center}
+@media print{.bul table{font-size:6.5pt}#msg{display:none!important}.bul input,.bul select{border:0;background:none;appearance:none;-webkit-appearance:none;color:#000}}
+.hd{display:flex;justify-content:space-between;align-items:center}.fl{width:60px;height:46px}.fl img,.fl svg{max-width:100%;max-height:100%}.cols2{display:flex;gap:10px;border:1px solid var(--bd);padding:4px;font-size:.75rem;margin:3px 0}.cols2>div{flex:1}.bx i{display:inline-block;width:11px;height:14px;border:1px solid var(--bd);font-style:normal;font-size:.7rem;text-align:center;line-height:14px}.bt{border:1px solid var(--bd);text-align:center;font-weight:bold;padding:3px;margin:4px 0;font-size:.8rem}.pt{font-size:.65rem}.bul p{margin:2px 0;font-size:.75rem}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bul p,.cols2{font-size:7.5pt}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span><div><b id="ecnom">SALVATEUR</b><small id="sub">Système de gestion scolaire</small></div></div><div id="qui"></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="msg" role="alert"></div>
+<script>
+const CLASSES=["7ème","8ème","1ère","2ème","3ème","4ème"];
+const PER=["P1","P2","Ex1","P3","P4","Ex2"];
+let db=vide();
+let user=null,vue={};
+let mt;const msg=t=>{const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(mt);mt=setTimeout(()=>m.style.display="none",4000)};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let saveT;const save=()=>{cache();majEtat();clearTimeout(saveT);saveT=setTimeout(flush,700)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const opts=(l,sel)=>l.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`).join("");
+const maxi=(c,p)=>p.startsWith("Ex")?c.max*2:c.max;
+const liste=cl=>db.eleves.filter(e=>e.classe===cl).sort((a,b)=>a.nom.localeCompare(b.nom));
+
+// login et page : voir plus bas
+function admin(){
+ return `<div class="noprint">
+<section><h2>Ajouter un enseignant</h2><input id="pn" placeholder="Nom"> <input id="pi" placeholder="Identifiant"> <input id="pc" placeholder="Code"> <button onclick="addProf()">Ajouter</button></section>
+<section><h2>Attribuer un cours</h2><select id="cc">${opts(CLASSES.map(c=>[c,c]))}</select> <input id="cn" placeholder="Cours"> <input id="cm" type="number" min="1" placeholder="Max par période"> <select id="cp">${opts(db.profs.map(p=>[p.id,p.nom]))}</select> <button onclick="addCours()">Attribuer</button></section>
+<section><h2>Ajouter des élèves</h2><select id="ec">${opts(CLASSES.map(c=>[c,c]))}</select> <input id="en" placeholder="Nom de l’élève"> <select id="es"><option>M</option><option>F</option></select> <input id="el" placeholder="Né(e) à"> <input id="ed" placeholder="Le (jj/mm/aaaa)"> <input id="ep" placeholder="N° perm."> <button onclick="addEleve()">Ajouter</button></section>
+<section><h2>Clôturer des périodes</h2>${PER.map(p=>`<label><input type="checkbox" ${db.verrou[p]?"checked":""} onchange="db.verrou['${p}']=this.checked;save()"> ${p}</label> `).join("")}
+</section>${profsForm()}${titForm()}${seuilForm()}${ecoleForm()}${imgForm()}${coursTable()}${recap()}${sauvForm()}</div>`;
+}
+function recap(){
+ return `<section><h2>Déjà enregistré</h2><p><b>Enseignants (${db.profs.length}) :</b> ${db.profs.map(p=>esc(p.nom)+" ("+esc(p.id)+")").join(", ")||"aucun"}</p><p><b>Cours (${db.cours.length}) :</b> ${db.cours.map(c=>esc(c.classe+" "+c.nom+" sur "+c.max+" : "+(db.profs.find(p=>p.id===c.prof)||{nom:"?"}).nom)).join(" ; ")||"aucun"}</p><p><b>Élèves :</b> ${CLASSES.map(c=>c+" "+liste(c).length).join(", ")}</p></section>`;
+}
+function addCours(){
+ const n=$("cn").value.trim(),m=+$("cm").value,p=$("cp").value;
+ if(!n||!(m>0)||!p)return msg("Indiquez le cours, le maximum et l’enseignant.");
+ db.cours.push({k:uid(),classe:$("cc").value,nom:n,max:m,prof:p});save();page();msg("Cours attribué. Il apparaît dans la rubrique Saisie.");
+}
+function addEleve(){
+ const n=$("en").value.trim(),c=$("ec").value;if(!n)return;
+ db.eleves.push({k:uid(),nom:n,classe:c,sexe:$("es").value,lieu:$("el").value.trim(),date:$("ed").value.trim(),perm:$("ep").value.trim()});save();page();$("ec").value=c;$("en").focus();msg("Élève ajouté.");
+}
+
+function saisie(){
+ const mes=db.cours.filter(c=>user.admin||c.prof===user.id||db.titulaires[c.classe]===user.id);
+ if(!mes.length)return `<section class="noprint"><h2>Saisie des cotes</h2>Aucun cours attribué pour le moment.</section>`;
+ const c=mes.find(x=>x.k===vue.cours)||mes[0];vue.cours=c.k;
+ const p=vue.periode,bloque=db.verrou[p]&&!user.admin;
+ return `<section class="noprint"><h2>Saisie des cotes</h2>
+<select onchange="vue.cours=this.value;page()">${opts(mes.map(x=>[x.k,x.classe+" : "+x.nom]),c.k)}</select>
+<select onchange="vue.periode=this.value;page()">${opts(PER.map(x=>[x,x]),p)}</select> sur ${maxi(c,p)} ${bloque?"(période clôturée)":""}
+<table>${liste(c.classe).map(e=>`<tr><td>${esc(e.nom)}</td><td><input type="number" min="0" max="${maxi(c,p)}" value="${db.notes[e.k+c.k+p]??""}" ${bloque?"disabled":""} onchange="noter(this,'${e.k+c.k+p}',${maxi(c,p)})"></td></tr>`).join("")}</table></section>`;
+}
+function noter(el,k,m){
+ if(el.value==="")delete db.notes[k];
+ else if(+el.value<0||+el.value>m){msg("La cote doit être entre 0 et "+m+".");el.value=db.notes[k]??"";return}
+ else db.notes[k]=+el.value;
+ save();if(user.admin)page();
+}
+
+function colonnes(e,cours){
+ const v=PER.map((p,i)=>cours.map(c=>db.notes[e.k+c.k+p]));
+ const somme=a=>a.some(x=>x===undefined)?undefined:a.reduce((s,x)=>s+x,0);
+ const s1=cours.map((c,j)=>somme([v[0][j],v[1][j],v[2][j]])),s2=cours.map((c,j)=>somme([v[3][j],v[4][j],v[5][j]]));
+ const tg=cours.map((c,j)=>somme([s1[j],s2[j]]));
+ const cols=[v[0],v[1],v[2],s1,v[3],v[4],v[5],s2,tg];
+ return {cols,tot:cols.map(somme)};
+}
+const FACT=[1,1,2,4,1,1,2,4,8];
+function bulletinsSimple(){
+ const pret=c=>db.eleves.some(e=>e.classe===c)&&db.cours.some(x=>x.classe===c);
+ if(!pret(vue.classe)&&!vue.choisi){const d=mesClasses().find(pret);if(d)vue.classe=d}
+ const cl=vue.classe,cours=db.cours.filter(c=>c.classe===cl),els=liste(cl);
+ const e=els.find(x=>x.k===vue.eleve)||els[0];
+ let h=`<section><div class="noprint"><h2>Bulletins</h2><select onchange="vue.classe=this.value;vue.choisi=1;page()">${opts(mesClasses().map(c=>[c,c]),cl)}</select> `;
+ if(!e||!cours.length)return h+"</div>La classe "+cl+" n’a pas encore "+(!e?"d’élèves":"de cours")+". Ajoutez-en dans l’onglet Gestion, ou choisissez une autre classe.</section>";
+ h+=`<select onchange="vue.eleve=this.value;page()">${opts(els.map(x=>[x.k,x.nom]),e.k)}</select> <span>Pour imprimer : menu du site, Exporter, PDF.</span></div>`;
+ const moi=colonnes(e,cours),tous=els.map(x=>colonnes(x,cours).tot),M=cours.reduce((s,c)=>s+c.max,0);
+ const cell=x=>x===undefined?'<td class="vide"></td>':`<td>${x}</td>`;
+ const pct=moi.tot.map((t,i)=>t===undefined?"":(100*t/(M*FACT[i])).toFixed(1));
+ const rang=moi.tot.map((t,i)=>t===undefined?"":1+tous.filter(o=>o[i]>t).length+"/"+els.length);
+ const ligne=(t,a)=>`<tr><td>${t}</td><td></td>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`;
+ const cond=["P1","P2","P3","P4"].map(p=>`${p} <input size="6" value="${esc(db.conduite[e.k+p]||"")}" onchange="db.conduite['${e.k+p}']=this.value;save()">`).join(" ");
+ return h+`<h2>Bulletin de ${esc(e.nom)}, ${cl}</h2><div class="scroll"><table><tr><th>Cours</th><th>Max</th>${["P1","P2","Ex1","Sem 1","P3","P4","Ex2","Sem 2","Total"].map(x=>`<th>${x}</th>`).join("")}</tr>
+${cours.map((c,j)=>`<tr><td>${esc(c.nom)}</td><td>${c.max}</td>${moi.cols.map(col=>cell(col[j])).join("")}</tr>`).join("")}
+<tr><th>Total</th><th>${M}</th>${moi.tot.map(cell).join("")}</tr>${ligne("Pourcentage",pct)}${ligne("Place",rang)}</table></div>
+<p>Conduite : ${cond}</p><p>Signature du titulaire : ____________ &nbsp; Le préfet des études : ____________</p></section>`;
+}
+
+const P7=[["DOMAINE DES SCIENCES","Sous-domaine des Mathématiques",[["Arithmétique",10],["Statistique",10],["Géométrie",20],["Algèbre",40]]],["DOMAINE DES SCIENCES","Sous-domaine des Sciences de la Vie et de la Terre",[["Anatomie",10],["Botanique",10],["Zoologie",10]]],["DOMAINE DES SCIENCES","Sous-domaine des Sciences Physiques, Technologie et TIC",[["Sciences Physiques",10],["Technologie",10],["Techn. d’Info. & Com (TIC)",10]]],["DOMAINE DES LANGUES","",[["Anglais",30],["Français",70]]],["DOMAINE DE L’UNIVERS SOCIAL ET ENVIRONNEMENT","",[["Religion",20],["Éducation à la vie",20],["Éd. civique et morale",20],["Géographie",20],["Histoire",20]]],["DOMAINE DES ARTS","",[["Dessin",20],["Musique",20]]],["DOMAINE DU DÉVELOPPEMENT PERSONNEL","",[["Éducation physique",20]]]];
+function charger7(){
+ if(db.cours.some(c=>c.classe==="7ème"&&c.dom))return msg("Le programme de la 7ème est déjà chargé.");
+ P7.forEach(([d,sd,l])=>l.forEach(([n,m])=>db.cours.push({k:uid(),classe:"7ème",nom:n,max:m,prof:"",dom:d,sous:sd})));
+ save();page();msg("Programme de la 7ème chargé. Attribuez chaque cours à un enseignant.");
+}
+function coursTable(){
+ return `<section><h2>Cours et enseignants</h2><button onclick="charger7()">Charger le programme de la 7ème</button><div class="scroll"><table>${db.cours.map(c=>`<tr><td>${esc(c.classe)} : ${esc(c.nom)} (${c.max})</td><td><select onchange="db.cours.find(x=>x.k==='${c.k}').prof=this.value;save();msg('Enseignant attribué.')"><option value="">À attribuer</option>${opts(db.profs.map(p=>[p.id,p.nom]),c.prof)}</select></td></tr>`).join("")}</table></div></section>`;
+}
+function ecoleForm(){
+ const E=db.ecole,f=[["province","Province"],["ville","Ville"],["commune","Commune / Territoire"],["ecole","École"],["code","Code"],["annee","Année scolaire (2025-2026)"]];
+ return `<section><h2>Informations de l’école</h2>${f.map(([k,t])=>`<input placeholder="${t}" value="${esc(E[k]||"")}" onchange="db.ecole.${k}=this.value;save()">`).join(" ")}</section>`;
+}
+function bulletins(){
+ if(vue.classe==="7ème"&&db.cours.some(c=>c.classe==="7ème"&&c.dom)&&liste("7ème").length)return bulletin7();
+ return bulletinsSimple();
+}
+function bulletin7(imp){
+ const cl="7ème",cours=db.cours.filter(c=>c.classe===cl),els=liste(cl);
+ const e=els.find(x=>x.k===vue.eleve)||els[0];vue.eleve=e.k;
+ const moi=colonnes(e,cours),tous=els.map(x=>colonnes(x,cours).tot),M=cours.reduce((s,c)=>s+c.max,0),E=db.ecole;
+ const cell=x=>x===undefined?'<td class="vide"></td>':`<td>${x}</td>`;
+ const td=a=>a.map(x=>`<td>${x}</td>`).join("");
+ const blk=(a,b)=>td(["",a[b],a[b+1],"",a[b+2],"",a[b+3]]);
+ const bas=(t,a)=>`<tr><th style="text-align:left">${t}</th>${blk(a,0)}${blk(a,4)}<td></td><td>${a[8]}</td><td></td><td></td></tr>`;
+ const maxi9=FACT.map(f=>M*f);
+ const pct=moi.tot.map((t,i)=>t===undefined?"":(100*t/maxi9[i]).toFixed(1));
+ const rang=moi.tot.map((t,i)=>t===undefined?"":1+tous.filter(o=>o[i]>t).length+"/"+els.length);
+ const inp=(k,p)=>`<input value="${esc(db.conduite[e.k+k+p]||"")}" onchange="db.conduite['${e.k+k+p}']=this.value;save()">`;
+ const ap=k=>`<tr><th style="text-align:left">${k}</th>${td(["",inp(k,"P1"),inp(k,"P2"),"","","",""])}${td(["",inp(k,"P3"),inp(k,"P4"),"","","",""])}<td></td><td></td><td></td><td></td></tr>`;
+ const sub=a=>`<tr class="st"><td style="text-align:left">Sous-total</td>${td([a,"","",2*a,"",4*a,""])}${td([a,"","",2*a,"",4*a,""])}${td([8*a,""])}<td></td><td></td></tr>`;
+ let rows="",dom="",sg=null,acc=0;
+ cours.forEach((c,j)=>{
+  const g=c.dom+"|"+(c.sous||"");
+  if(g!==sg){if(acc)rows+=sub(acc);acc=0;sg=g;
+   if(c.dom!==dom){dom=c.dom;rows+=`<tr class="dom"><td colspan="19">${esc(c.dom)}</td></tr>`}
+   if(c.sous)rows+=`<tr class="dom"><td colspan="19">${esc(c.sous)}</td></tr>`}
+  acc+=c.max;
+  const v=moi.cols.map(col=>col[j]),m=c.max;
+  rows+=`<tr><td style="text-align:left">${esc(c.nom)}</td><td>${m}</td>${cell(v[0])}${cell(v[1])}<td>${2*m}</td>${cell(v[2])}<td>${4*m}</td>${cell(v[3])}<td>${m}</td>${cell(v[4])}${cell(v[5])}<td>${2*m}</td>${cell(v[6])}<td>${4*m}</td>${cell(v[7])}<td>${8*m}</td>${cell(v[8])}<td></td><td></td></tr>`;
+ });
+ rows+=sub(acc);
+ const dec=db.decision[e.k]||"";const st=k=>dec&&dec!==k?'text-decoration:line-through':'';
+ return `<section class="bul">${imp?"":`<div class="noprint"><h2>Bulletins</h2><select onchange="vue.classe=this.value;vue.choisi=1;page()">${opts(mesClasses().map(c=>[c,c]),cl)}</select> <select onchange="vue.eleve=this.value;page()">${opts(els.map(x=>[x.k,x.nom]),e.k)}</select> <button onclick="telecharger(false)">Word : ce bulletin</button> <button onclick="telecharger(true)">Word : toute la classe</button></div>`}
+<div class="hd"><div class="fl">${DRAPEAU}</div><div class="en"><b>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO<br>MINISTÈRE DE L’ENSEIGNEMENT PRIMAIRE, SECONDAIRE<br>ET TECHNIQUE</b></div><div class="fl">${E.armoiries?`<img src="${E.armoiries}">`:""}</div></div>
+<div>N° ID. ${boxes(17,"")}</div>
+<div class="cols2"><div>PROVINCE : <b>${esc(E.province||"")}</b><br>VILLE : <b>${esc(E.ville||"")}</b><br>COMMUNE / TERRITOIRE : <b>${esc(E.commune||"")}</b><br>ÉCOLE : <b>${esc(E.ecole||"")}</b><br>CODE : ${boxes(10,E.code)}</div><div>ÉLÈVE : <b>${esc(e.nom)}</b> &nbsp; SEXE : <b>${esc(e.sexe||"")}</b><br>NÉ(E) À : <b>${esc(e.lieu||"")}</b> &nbsp; LE : <b>${esc(e.date||"")}</b><br>CLASSE : <b>7ème EB</b><br>N° PERM. : ${boxes(12,e.perm)}</div></div>
+<div class="bt">BULLETIN DE LA 7<sup>ème</sup> ANNÉE CYCLE TERMINAL DE L’ÉDUCATION DE BASE (CTEB) &nbsp; ANNÉE SCOLAIRE ${esc(E.annee||"")}</div>
+<div class="scroll"><table><tr><th rowspan="2">BRANCHES</th><th colspan="7">PREMIER SEMESTRE</th><th colspan="7">SECOND SEMESTRE</th><th colspan="2">TOTAL GÉNÉRAL</th><th colspan="2">EXAMEN DE REPÊCHAGE</th></tr>
+<tr>${["Max","1ère P","2ème P","Max exam.","Exam.","Max total","Total","Max","3ème P","4ème P","Max exam.","Exam.","Max total","Total","Max","Total","%","Sign. prof."].map(x=>`<th>${x}</th>`).join("")}</tr>
+${rows}${bas("Maxima généraux",maxi9)}${bas("Totaux",moi.tot.map(x=>x===undefined?"":x))}${bas("Pourcentage",pct)}${bas("Place / Nbre d’élèves",rang)}${ap("Application")}${ap("Conduite")}<tr><th style="text-align:left">Signature</th>${"<td></td>".repeat(18)}</tr></table></div>
+${imp?"":`<p class="noprint">Décision : <select onchange="db.decision['${e.k}']=this.value;save();page()">${opts([["","—"],["Repêchage","Examen de repêchage"],["Passe","L’élève passe dans la classe supérieure"],["Double","L’élève double la classe"]],dec)}</select></p>`}
+<p style="${st('Repêchage')}">– L’élève ne pourra passer dans la classe supérieure s’il n’a subi avec succès un examen de repêchage en <input style="width:12em" value="${esc(db.decision[e.k+"R"]||"")}" onchange="db.decision['${e.k}R']=this.value;save()"></p>
+<p style="${st('Passe')}">– L’élève passe dans la classe supérieure (1)</p><p style="${st('Double')}">– L’élève double la classe (1)</p>
+<div class="cols2"><div>Signature de l’élève<br><br>Fait à ______________ le ____/____/20____</div><div class="en">Sceau de l’école<br>${E.sceau?`<img src="${E.sceau}" style="max-height:60px">`:""}</div><div>Le Chef d’Établissement<br>Nom et signature<br><br></div></div>
+<p class="pt">(1) Biffer la mention inutile. Note importante : le bulletin est sans valeur s’il est raturé ou surchargé. Interdiction formelle de reproduire ce bulletin sous peine des sanctions prévues par la loi.</p></section>`;
+}
+
+const COLS=["1ère période","2ème période","Examen 1","Semestre 1","3ème période","4ème période","Examen 2","Semestre 2","Total général"];
+const MENT=["Échec","Satisfaction","Distinction","Grande distinction","Plus grande distinction"];
+const mention=p=>{const S=db.seuils;return p<S.reussite?"Échec":p>=S.pgd?"Plus grande distinction":p>=S.gd?"Grande distinction":p>=S.dis?"Distinction":"Satisfaction"};
+const mesClasses=()=>user.admin?CLASSES:CLASSES.filter(c=>db.titulaires[c]===user.id);
+// onglets : voir plus bas
+function titForm(){
+ return `<section><h2>Titulaires de classe</h2>${CLASSES.map(c=>`<div>${c} : <select onchange="db.titulaires['${c}']=this.value;save();msg('Titulaire enregistré.')"><option value="">Aucun</option>${opts(db.profs.map(p=>[p.id,p.nom]),db.titulaires[c])}</select></div>`).join("")}</section>`;
+}
+function seuilForm(){
+ return `<section><h2>Réussite et mentions (en %)</h2>${[["reussite","Réussite"],["dis","Distinction"],["gd","Grande distinction"],["pgd","Plus grande distinction"]].map(([k,t])=>`<label>${t} <input type="number" min="0" max="100" value="${db.seuils[k]}" onchange="db.seuils.${k}=+this.value;save();msg('Seuil enregistré.')"></label>`).join(" ")}<p>Seuils provisoires : seule la réussite à 50 % est confirmée.</p></section>`;
+}
+function analyse(cl,i){
+ const cours=db.cours.filter(c=>c.classe===cl),els=liste(cl),M=cours.reduce((s,c)=>s+c.max,0),cs=els.map(e=>colonnes(e,cours));
+ const rows=els.map((e,n)=>{const t=cs[n].tot[i];return{e,t,p:t===undefined?null:100*t/(M*FACT[i])}});
+ const perCours=cours.map((c,j)=>{let s=0,m=0;cs.forEach(x=>{const v=x.cols[i][j];if(v!==undefined){s+=v;m+=c.max*FACT[i]}});return{c,s,m}});
+ return{cours,els,M,rows,ok:rows.filter(r=>r.p!==null),perCours};
+}
+function choix(){
+ return `<div class="noprint"><select onchange="vue.classe=this.value;vue.choisi=1;page()">${opts(mesClasses().map(c=>[c,c]),vue.classe)}</select> <select onchange="vue.col=+this.value;page()">${opts(COLS.map((t,i)=>[i,t]),vue.col||0)}</select></div>`;
+}
+// proclamation et tableau : voir plus bas
+
+const DRAPEAU='<svg viewBox="0 0 60 45"><rect width="60" height="45" fill="#3a9ad9"/><line x1="-3" y1="48" x2="63" y2="-3" stroke="#f7d618" stroke-width="9"/><line x1="-3" y1="48" x2="63" y2="-3" stroke="#ce1021" stroke-width="5.5"/><polygon fill="#f7d618" points="11,4 12.65,8.74 17.66,8.84 13.66,11.87 15.11,16.66 11,13.8 6.89,16.66 8.34,11.87 4.34,8.84 9.35,8.74"/></svg>';
+const boxes=(n,t)=>`<span class="bx">${Array.from({length:n},(_,i)=>`<i>${esc((t||"")[i]||"")}</i>`).join("")}</span>`;
+function imgForm(){
+ return `<section><h2>Images du bulletin</h2>${[["armoiries","Armoiries"],["sceau","Sceau de l’école"]].map(([k,t])=>`<div><label>${t} <input type="file" accept="image/*" onchange="chargerImg('${k}',this.files[0])"></label> ${db.ecole[k]?`<img src="${db.ecole[k]}" height="40"> <button onclick="db.ecole.${k}='';save();page()">Retirer</button>`:""}</div>`).join("")}</section>`;
+}
+function chargerImg(k,f){
+ if(!f)return;const im=new Image();
+ im.onload=()=>{const c=document.createElement("canvas"),z=Math.min(1,200/Math.max(im.width,im.height));c.width=im.width*z;c.height=im.height*z;c.getContext("2d").drawImage(im,0,0,c.width,c.height);db.ecole[k]=c.toDataURL("image/png");save();page();msg("Image enregistrée.")};
+ im.onerror=()=>msg("Image illisible.");im.src=URL.createObjectURL(f);
+}
+
+const CW=[1918,420,520,545,391,493,525,473,412,500,528,380,480,510,463,446,470,274,368,882],GR="D9D9D9",GR1="BFBFBF",DK="A6A6A6",FN="Times New Roman";
+const rp=(sz,b,st,sup,it)=>`<w:rPr><w:rFonts w:ascii="${FN}" w:hAnsi="${FN}" w:cs="${FN}"/>${b?"<w:b/>":""}${it?"<w:i/>":""}${st?"<w:strike/>":""}<w:sz w:val="${sz}"/>${sup?'<w:vertAlign w:val="superscript"/>':""}</w:rPr>`;
+const wp=(t,o={})=>`<w:p><w:pPr>${o.pb?"<w:pageBreakBefore/>":""}${o.dot?'<w:pBdr><w:bottom w:val="dotted" w:sz="4" w:space="0" w:color="000000"/></w:pBdr>':""}${o.tab?`<w:tabs><w:tab w:val="right" w:pos="${o.tab}"/></w:tabs>`:""}<w:spacing w:before="0" w:after="0"/><w:ind w:left="${o.ind||0}"/><w:jc w:val="${o.al||"left"}"/><w:rPr><w:sz w:val="${o.sz||14}"/></w:rPr></w:pPr>${o.img||""}${(Array.isArray(t)?t:[[t,o.b]]).map(([x,b,sup])=>x==="\t"?"<w:r><w:tab/></w:r>":x===""?"":`<w:r>${rp(o.sz||14,b,o.st,sup,o.it)}<w:t xml:space="preserve">${esc(x)}</w:t></w:r>`).join("")}</w:p>`;
+const BD=["top","left","bottom","right"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join("");
+const tc=(c,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span>1?`<w:gridSpan w:val="${o.span}"/>`:""}${o.vm==="r"?'<w:vMerge w:val="restart"/>':o.vm==="c"?"<w:vMerge/>":""}${o.bd?`<w:tcBorders>${BD}</w:tcBorders>`:""}${o.sh?`<w:shd w:val="clear" w:color="auto" w:fill="${o.sh}"/>`:""}<w:vAlign w:val="center"/></w:tcPr>${c}</w:tc>`;
+const tr=(c,h)=>`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${h||218}" w:hRule="atLeast"/></w:trPr>${c.join("")}</w:tr>`;
+const tbl=(g,rows,bord)=>`<w:tbl><w:tblPr><w:tblW w:w="${g.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${bord?`<w:tblBorders>${BD}<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders>`:""}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${g.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`;
+const row=(spec,h)=>{let i=0;return tr(spec.map(x=>{const[t,o={}]=Array.isArray(x)?x:[x],sp=o.span||1,w=CW.slice(i,i+sp).reduce((a,b)=>a+b,0);i+=sp;return tc(o.raw||wp(String(t??""),{al:o.al||"center",b:o.b,sz:o.sz||(h===210?12:14)}),w,{...o,bd:1})}),h)};
+const gris=c=>{const g=c.getContext("2d"),d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=.3*a[i]+.59*a[i+1]+.11*a[i+2]}g.putImageData(d,0,0);return{b64:c.toDataURL("image/png").split(",")[1],w:c.width,h:c.height}};
+const imgNB=u=>new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.width||240;c.height=im.height||180;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(gris(c))};im.onerror=()=>ok(null);im.src=u});
+const imgFlag=()=>imgNB(URL.createObjectURL(new Blob([DRAPEAU.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" ')],{type:"image/svg+xml"})));
+const sa=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'");
+const NOMOFF={"Éducation à la vie":"Education à la vie (1)","Religion":"Religion (1)","Éducation physique":"Education Physique","Éd. civique et morale":"Ed. civique et morale"};
+function docxEleve(e,X,first){
+ const{cours,els,tous,M,E,pic}=X,moi=colonnes(e,cours),dec=db.decision[e.k]||"";
+ const fm=x=>String(Math.floor(x*10+1e-9)/10).replace(".",",");
+ const pct=moi.tot.map((t,i)=>t===undefined?"":fm(100*t/(M*FACT[i])));
+ const rang=moi.tot.map((t,i)=>t===undefined?"":1+tous.filter(o=>o[i]>t).length+"/"+els.length);
+ const maxi9=FACT.map(f=>M*f),inp=(k,q)=>db.conduite[e.k+k[0]+k.slice(1).toLowerCase()+q]||"";
+ const F=(c,rep,h)=>row([...c,["",{sh:DK}],...(rep||["",""])],h);
+ const bl=(a,b,g)=>["",a[b],a[b+1],"",a[b+2],"",a[b+3]].map((x,i)=>[x,{sh:g&&[0,3,5].includes(i)?DK:null}]);
+ const bas=(t,a,g,rep)=>F([[t,{al:"left"}],...bl(a,0,g),...bl(a,4,g),["",{sh:g?DK:null}],[a[8],{}]],rep);
+ const sub=(a,v)=>F([["Sous - Total",{al:"left"}],...(v?[a,"","",2*a,"",4*a,"",a,"","",2*a,"",4*a,"",8*a,""]:Array(16).fill(""))]);
+ const cont=[["",{span:2,vm:"c"}]],h3=[["",{vm:"c"}]];
+ const repc=wp("- PASSE (1)",{sz:12,st:dec==="Double"})+wp("- DOUBLE (1)",{sz:12,st:dec==="Passe"})+wp("LE....../...../20..",{sz:12})+wp("Le Chef d’Etablissement",{sz:10})+wp("Sceau de l’école",{sz:12});
+ const grey=new Set([0,3,4,5,6,7,10,11,12,13,14,15]);
+ const ap=k=>F([[k,{al:"left"}],...Array.from({length:16},(_,i)=>[({1:inp(k,"P1"),2:inp(k,"P2"),8:inp(k,"P3"),9:inp(k,"P4")})[i]||"",{sh:grey.has(i)?DK:null}])],cont,236);
+ const rows=[
+  row([["BRANCHES",{vm:"r"}],["PREMIER SEMESTRE",{span:7}],["SECOND SEMESTRE",{span:7}],["TOTAL GENERAL",{span:2,vm:"r"}],["",{sh:DK,vm:"r"}],["EXAMEN DE REPECHAGE",{span:2,vm:"r"}]],210),
+  row([["",{vm:"c"}],["MAX.",{vm:"r"}],["TRAVAUX JOURNAL.",{span:2}],["MAX. EXAM.",{span:2,vm:"r"}],["TOTAL",{span:2,vm:"r"}],["MAX.",{vm:"r"}],["TRAVAUX JOURNAL.",{span:2}],["MAX. EXAM.",{span:2,vm:"r"}],["TOTAL",{span:2,vm:"r"}],["",{span:2,vm:"c"}],["",{sh:DK,vm:"c"}],["",{span:2,vm:"c"}]],210),
+  row([["",{vm:"c"}],["",{vm:"c"}],"1ère P","2ème P",["",{span:2,vm:"c"}],["",{span:2,vm:"c"}],["",{vm:"c"}],"3ème P","4ème P",["",{span:2,vm:"c"}],["",{span:2,vm:"c"}],["",{span:2,vm:"c"}],["",{sh:DK,vm:"c"}],"%","Sign. Prof."],210)];
+ let dom="",sg=null,acc=0,dp=false;
+ cours.forEach((c,j)=>{const g=c.dom+"|"+(c.sous||"");
+  if(g!==sg){if(acc)rows.push(sub(acc,!dp));acc=0;sg=g;
+   if(c.dom!==dom){dom=c.dom;dp=/VELOPPEMENT/.test(c.dom);rows.push(row([[sa(c.dom),{span:17,al:"left",sh:GR1}],["",{sh:DK}],["",{span:2,sh:DK}]]))}
+   if(c.sous)rows.push(row([[c.sous.replace("Sous-domaine","Sous - domaine"),{span:17,al:"left",sh:GR}],["",{sh:DK}],["",{span:2,sh:DK}]]))}
+  acc+=c.max;const v=moi.cols.map(x=>x[j]),m=c.max;
+  rows.push(F([[NOMOFF[c.nom]||c.nom,{al:"left"}],m,v[0],v[1],2*m,v[2],4*m,v[3],m,v[4],v[5],2*m,v[6],4*m,v[7],8*m,v[8]]))});
+ rows.push(sub(acc,!dp),bas("MAXIMA GENERAUX",maxi9,false),bas("TOTAUX",moi.tot,true,[["",{span:2,vm:"r",raw:repc}]]),bas("POURCENTAGE",pct,true,cont),bas("PLACE / NBRE D’ELEVES",rang,true,cont),ap("APPLICATION"),ap("CONDUITE"),F([["SIGNATURE",{al:"left"}],...Array(16).fill("")],cont,236));
+ const sp=wp("",{sz:6}),st=k=>!!dec&&dec!==k;
+ const top=tbl([1500,7998,1500],[tr([tc(wp("",{img:pic(X.flag,1000,750)}),1500),tc(wp("REPUBLIQUE DEMOCRATIQUE DU CONGO",{al:"center",b:1,sz:17})+wp("MINISTERE DE L’ENSEIGNEMENT PRIMAIRE, SECONDAIRE",{al:"center",b:1,sz:17})+wp("ET TECHNIQUE",{al:"center",b:1,sz:17}),7998),tc(wp("",{al:"right",img:pic(X.arms,900,750)}),1500)],650)]);
+ const idt=tbl([774,...Array(24).fill(426)],[tr([tc(wp("N° ID.",{sz:14}),774),...Array.from({length:24},()=>tc(wp(""),426,{bd:1}))],230)]);
+ const bxr=(lab,t,n,w,lw)=>tbl([lw,...Array(n).fill(w)],[tr([tc(wp(lab,{sz:14}),lw),...Array.from({length:n},(_,i)=>tc(wp((t||"")[i]||"",{al:"center",sz:14}),w,{bd:1}))],230)]);
+ const L=(a,b)=>wp(a+" : "+(b||""),{dot:1});
+ const info=tbl([5499,5499],[tr([tc(L("PROVINCE",E.province)+L("VILLE",E.ville)+L("COMMUNE / TERRITOIRE. (1)",E.commune)+L("ECOLE",E.ecole)+bxr("CODE :",E.code,9,520,700)+wp("",{sz:4}),5499,{bd:1}),tc(wp([["ELEVE : "+e.nom],["\t"],["SEXE : "+(e.sexe||"")]],{tab:5400,dot:1})+wp([["NE (E) A : "+(e.lieu||"")],["\t"],["LE "+(e.date||"...../...../.......")]],{tab:5400,dot:1})+L("CLASSE","7ème EB")+bxr("N° PERM. :",e.perm,14,300,1100)+wp("",{sz:4}),5499,{bd:1})])]);
+ const tit=tbl([10998],[tr([tc(wp([["BULLETIN DE LA 7"],["ème",0,1],[" ANNEE CYCLE TERMINAL DE L’EDUCATION DE BASE (CTEB)    ANNEE SCOLAIRE "+(E.annee||"")]],{al:"center",sz:17}),10998,{bd:1})],250)]);
+ const foot=tbl([3200,3700,4098],[tr([tc(wp("")+wp("Signature de l’élève",{sz:14,b:0}),3200),tc(wp("Sceau de l’école",{al:"center",sz:12})+wp("",{al:"center",img:pic(X.sceau,900,700)}),3700),tc(wp("Fait à ................................., le ....../...../20....",{sz:14,al:"right"})+wp("Le Chef d’Etablissement,",{sz:14,al:"right"})+wp("")+wp("Nom et Signature",{sz:14,al:"right"}),4098)],800)]);
+ return (first?"":wp("",{sz:2,pb:1}))+top+sp+idt+sp+info+sp+tit+sp+tbl(CW,rows,1)+sp
+  +wp("- L’élève ne pourra passer dans la classe supérieure s’il n’a subi avec succès un examen de repêchage en "+(db.decision[e.k+"R"]||""),{sz:13,dot:1,st:st("Repêchage")})
+  +wp("- L’élève passe dans la classe supérieure (1)",{sz:13,st:st("Passe")})+wp("- L’élève double la classe (1)",{sz:13,st:st("Double")})+sp+foot
+  +wp("(1) Biffer la mention inutile.",{sz:12})+wp("Note importante : Le bulletin est sans valeur s’il est raturé ou surchargé.",{sz:12,ind:400})+wp("Interdiction formelle de reproduire ce bulletin sous peine des sanctions prévues par la loi",{sz:12,it:1,al:"center"});
+}
+async function genererDocx(sel){
+ const cours=db.cours.filter(c=>c.classe==="7ème"),els=liste("7ème"),E=db.ecole,media=[];let did=0;
+ const tous=els.map(x=>colonnes(x,cours).tot),M=cours.reduce((s,c)=>s+c.max,0);
+ const im={flag:await imgFlag(),arms:E.armoiries?await imgNB(E.armoiries):null,sceau:E.sceau?await imgNB(E.sceau):null};
+ const pic=(m,mw,mh)=>{if(!m)return"";if(!m.n){media.push(m.b64);m.n=media.length}const z=Math.min(mw/m.w,mh/m.h),W=Math.round(m.w*z*635),H=Math.round(m.h*z*635),n=++did;
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="${n}" name="Image ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="Image ${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIm${m.n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
+ const X={cours,els,tous,M,E,pic,flag:im.flag,arms:im.arms,sceau:im.sceau};
+ const body=sel.map((e,i)=>docxEleve(e,X,i===0)).join("");
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT="http://schemas.openxmlformats.org/officeDocument/2006/relationships",o={createFolders:false},z=new JSZip();
+ z.file("[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',o);
+ z.file("_rels/.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}/officeDocument" Target="word/document.xml"/></Relationships>`,o);
+ z.file("word/_rels/document.xml.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${media.map((_,i)=>`<Relationship Id="rIm${i+1}" Type="${RT}/image" Target="media/im${i+1}.png"/>`).join("")}</Relationships>`,o);
+ media.forEach((b,i)=>z.file(`word/media/im${i+1}.png`,b,{base64:true,createFolders:false}));
+ z.file("word/document.xml",H+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${RT}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="400" w:right="454" w:bottom="400" w:left="454" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`,o);
+ return z.generateAsync({type:"blob"});
+}
+async function telecharger(tous){
+ if(typeof JSZip==="undefined")return msg("Le module Word n’a pas pu se charger. Vérifiez la connexion internet.");
+ const els=liste("7ème"),sel=tous?els:els.filter(x=>x.k===vue.eleve);
+ if(!sel.length)return msg("Aucun élève à télécharger.");
+ try{
+  const blob=await genererDocx(sel),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=tous?"bulletins-7eme.docx":"bulletin-"+sel[0].nom.replace(/[^\w-]+/g,"_")+".docx";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+  msg("Fichier Word prêt : ouvrez-le pour imprimer en A4.");
+ }catch(e){msg("Téléchargement impossible.")}
+}
+
+const SB="https://cukdaocukcijqcfrizdh.supabase.co",KEY="sb_publishable_GwF5Sds0SLhyCHsioaAaDA_Gko2sj2a";
+let tok=null,synced=null,busy=false,hors=false;
+function vide(){return{profs:[],cours:[],eleves:[],notes:{},conduite:{},decision:{},verrou:{},titulaires:{},seuils:{reussite:50,dis:70,gd:80,pgd:90},ecole:{}}}
+const reseau=e=>e instanceof TypeError;
+async function api(fn,args){
+ const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(args||{})});
+ const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+ if(!r.ok){const er=new Error((j&&j.message)||t||("Erreur "+r.status));er.status=r.status;throw er}
+ return j;
+}
+function charger(s){
+ const d=vide();
+ d.profs=s.profs.filter(p=>!p.admin).map(p=>({id:p.id,nom:p.nom}));
+ d.eleves=s.eleves.map(e=>({k:e.k,nom:e.nom,classe:e.classe,sexe:e.sexe||"",lieu:e.lieu||"",date:e.dnais||"",perm:e.perm||""}));
+ d.cours=s.cours.map(c=>({k:c.k,classe:c.classe,nom:c.nom,max:+c.max,prof:c.prof||"",dom:c.dom||"",sous:c.sous||""}));
+ const kv=s.kv||{};d.titulaires=kv.titulaires||{};d.verrou=kv.verrou||{};d.ecole=kv.ecole||{};Object.assign(d.seuils,kv.seuils||{});
+ s.notes.forEach(n=>{d.notes[n.e+n.c+n.p]=+n.v});
+ s.extra.forEach(x=>{if(x.f==="decision")d.decision[x.e]=x.v;else if(x.f==="decisionR")d.decision[x.e+"R"]=x.v;else d.conduite[x.e+x.f]=x.v});
+ return d;
+}
+function cfgObj(){return{eleves:db.eleves.map(e=>({k:e.k,nom:e.nom,classe:e.classe,sexe:e.sexe||"",lieu:e.lieu||"",dnais:e.date||"",perm:e.perm||""})),cours:db.cours.map(c=>({k:c.k,classe:c.classe,nom:c.nom,max:c.max,prof:c.prof||"",dom:c.dom||"",sous:c.sous||""})),titulaires:db.titulaires,verrou:db.verrou,seuils:db.seuils,ecole:db.ecole}}
+function snap(){synced={notes:{...db.notes},conduite:{...db.conduite},decision:{...db.decision},cfg:user&&user.admin?JSON.stringify(cfgObj()):""}}
+function diff(){
+ const ids=db.eleves.map(e=>e.k),cs=db.cours.map(c=>c.k),N=[],X=[];
+ new Set([...Object.keys(db.notes),...Object.keys(synced.notes)]).forEach(k=>{
+  if(db.notes[k]===synced.notes[k])return;
+  const e=ids.find(i=>k.startsWith(i));if(!e)return;
+  const q=k.slice(e.length),c=cs.find(i=>q.startsWith(i));if(!c)return;
+  N.push({k,e,c,p:q.slice(c.length),v:db.notes[k]===undefined?null:db.notes[k]});
+ });
+ ["conduite","decision"].forEach(m=>new Set([...Object.keys(db[m]),...Object.keys(synced[m])]).forEach(k=>{
+  if(db[m][k]===synced[m][k])return;
+  const e=ids.find(i=>k.startsWith(i));if(!e)return;
+  const q=k.slice(e.length);
+  X.push({m,k,e,f:m==="conduite"?q:(q===""?"decision":"decisionR"),v:db[m][k]||""});
+ }));
+ const cfg=user&&user.admin?JSON.stringify(cfgObj()):"";
+ return{N,X,cfg:user&&user.admin&&cfg!==synced.cfg?cfg:null};
+}
+const enAttente=()=>{if(!user||!synced)return 0;const d=diff();return d.N.length+d.X.length+(d.cfg!==null?1:0)};
+function majEtat(){const s=$("stat");if(!s)return;const n=enAttente();s.textContent=(!navigator.onLine||hors?"Hors ligne":"")+(n?(navigator.onLine&&!hors?"":" · ")+n+" en attente":(navigator.onLine&&!hors?"✓ à jour":""))}
+function cache(){try{if(user&&synced)localStorage.setItem("cotes2_"+ECOLE.id,JSON.stringify({user,db,synced}))}catch(e){}}
+function lireCache(){try{return JSON.parse(localStorage.getItem("cotes2_"+ECOLE.id)||"null")}catch(e){return null}}
+function expirer(){msg("Session expirée : reconnectez-vous. Vos modifications non envoyées sont conservées.");tok=null;localStorage.removeItem("sess");login()}
+async function flush(){
+ if(busy||!tok||!user||!synced)return;busy=true;let rev=0,ok=false;
+ try{
+  const d=diff();
+  if(d.cfg!==null){await api("admin_sauver",{p_token:tok,p:cfgObj()});synced.cfg=d.cfg}
+  if(d.N.length){
+   const r=await api("sauver_notes",{p_token:tok,p_rows:d.N.map(({e,c,p,v})=>({e,c,p,v}))}),rf=new Set(r.refus||[]);
+   d.N.forEach(n=>{
+    if(rf.has(n.e+n.c+n.p)){rev++;if(synced.notes[n.k]===undefined)delete db.notes[n.k];else db.notes[n.k]=synced.notes[n.k]}
+    else if(n.v===null)delete synced.notes[n.k];else synced.notes[n.k]=n.v;
+   });
+  }
+  if(d.X.length){
+   const r=await api("sauver_extra",{p_token:tok,p_rows:d.X.map(({e,f,v})=>({e,f,v}))}),rf=new Set(r.refus||[]);
+   d.X.forEach(x=>{
+    if(rf.has(x.e+x.f)){rev++;if(synced[x.m][x.k]===undefined)delete db[x.m][x.k];else db[x.m][x.k]=synced[x.m][x.k]}
+    else if(x.v==="")delete synced[x.m][x.k];else synced[x.m][x.k]=x.v;
+   });
+  }
+  hors=false;ok=true;cache();
+  if(rev){msg(rev+" modification(s) refusée(s) : période clôturée ou droit insuffisant.");page()}
+ }catch(e){
+  if(reseau(e))hors=true;
+  else if(e.message==="session"){busy=false;return expirer()}
+  else msg("Erreur d’envoi : "+(e.message||e));
+ }
+ busy=false;majEtat();
+ if(ok&&enAttente()){clearTimeout(saveT);saveT=setTimeout(flush,300)}
+}
+async function ouvrir(){
+ if(user.ecole==="_"){db=vide();snap();vue={periode:"P1"};return page()}
+ const c=lireCache();
+ if(c&&c.user&&c.user.id===user.id){db=c.db;synced=c.synced}else{db=vide();snap()}
+ vue={classe:mesClasses()[0]||CLASSES[0],periode:"P1"};
+ let ok=false;
+ try{
+  await flush();
+  if(!hors){db=charger(await api("etat",{p_token:tok}));snap();cache();ok=true}
+ }catch(e){
+  if(e.message==="session")return expirer();
+  if(!reseau(e))msg("Erreur : "+(e.message||e));
+ }
+ if(!ok&&!(c&&c.user&&c.user.id===user.id)){msg("Connexion impossible pour le moment. Réessayez.");tok=null;localStorage.removeItem("sess");return login()}
+ page();
+}
+async function entrer(){
+ const i=$("id").value.trim(),c=$("code").value;
+ if(!i||!c)return msg("Entrez l’identifiant et le code.");
+ try{
+  const r=await api("login",{p_ecole:ECOLE.id,p_id:i,p_code:c});
+  if(r.erreur)return msg(r.erreur==="bloque"?"Trop d’essais : réessayez dans 5 minutes.":r.erreur==="inactive"?"Cet espace est suspendu. Contactez SALVATEUR.":"Identifiant ou code incorrect.");
+  tok=r.token;user={id:r.id,nom:r.nom,admin:r.admin,must:r.must_change,ecole:r.ecole};
+  localStorage.setItem("sess",JSON.stringify({tok,user}));
+  await ouvrir();
+ }catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+async function sortir(){
+ if(enAttente()&&!confirm("Des modifications ne sont pas encore envoyées. Quitter quand même ?"))return;
+ try{await api("logout",{p_token:tok})}catch(e){}
+ tok=null;user=null;localStorage.removeItem("sess");login();
+}
+async function actualiser(){
+ await flush();
+ if(hors||!tok)return msg("Hors ligne : impossible d’actualiser.");
+ try{db=charger(await api("etat",{p_token:tok}));snap();cache();page();msg("Données actualisées.")}catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+function ecranCode(){
+ $("app").innerHTML=`<section><h2>Choisir un nouveau code</h2>${user.must?"<p>Première connexion : choisissez votre code personnel (4 caractères minimum).</p>":""}<input id="cod1" type="password" placeholder="Code actuel"> <input id="cod2" type="password" placeholder="Nouveau code"> <button onclick="validerCode()">Enregistrer</button> ${user.must?"":'<button onclick="page()">Annuler</button>'}</section>`;
+}
+const changerCode=()=>ecranCode();
+async function validerCode(){
+ try{
+  const r=await api("change_code",{p_token:tok,p_ancien:$("cod1").value,p_nouveau:$("cod2").value});
+  if(r.erreur)return msg(r.erreur==="ancien"?"Le code actuel est incorrect.":"Le nouveau code est trop court (4 caractères minimum).");
+  user.must=false;localStorage.setItem("sess",JSON.stringify({tok,user}));msg("Code changé.");page();
+ }catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+function profsForm(){
+ return `<section><h2>Enseignants</h2>${db.profs.map(p=>`<div>${esc(p.nom)} (${esc(p.id)}) <button onclick="resetProf('${esc(p.id)}')">Nouveau code</button> <button onclick="delProf('${esc(p.id)}')">Supprimer</button></div>`).join("")||"Aucun enseignant pour le moment."}</section>`;
+}
+async function addProf(){
+ const n=$("pn").value.trim(),i=$("pi").value.trim().toLowerCase(),c=$("pc").value;
+ if(!n||!i||!c)return msg("Remplissez le nom, l’identifiant et le code provisoire.");
+ try{
+  const r=await api("prof_set",{p_token:tok,p_id:i,p_nom:n,p_code:c});
+  if(r.erreur)return msg({id:"Identifiant : 2 à 30 caractères (lettres, chiffres, point, tiret).",court:"Le code doit avoir 4 caractères au moins.",nom:"Nom trop court."}[r.erreur]);
+  const x=db.profs.find(p=>p.id===r.id);if(x)x.nom=n;else db.profs.push({id:r.id,nom:n});
+  cache();page();msg("Enseignant enregistré. Il choisira son propre code à sa première connexion.");
+ }catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+async function resetProf(id){
+ const c=prompt("Nouveau code provisoire pour "+id+" (4 caractères minimum) :");if(!c)return;
+ const p=db.profs.find(x=>x.id===id);
+ try{const r=await api("prof_set",{p_token:tok,p_id:id,p_nom:p?p.nom:id,p_code:c});msg(r.erreur?"Code trop court.":"Code provisoire enregistré.")}
+ catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+async function delProf(id){
+ if(!confirm("Supprimer cet enseignant ? Ses cours resteront sans enseignant."))return;
+ try{
+  await api("prof_del",{p_token:tok,p_id:id});
+  db.profs=db.profs.filter(p=>p.id!==id);db.cours.forEach(c=>{if(c.prof===id)c.prof=""});
+  Object.keys(db.titulaires).forEach(k=>{if(db.titulaires[k]===id)delete db.titulaires[k]});
+  save();page();
+ }catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+
+let ECOLE={};
+const ICO={
+ school:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+ sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+ award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13.9 17 23l-5-3-5 3 1.5-9.1"/>',
+ chart:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+ key:'<path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+ refresh:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+ check:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/>',
+ trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+ percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${ICO[n]||""}</svg>`;
+const NAVIC={ecoles:"school",gestion:"sliders",saisie:"edit",bulletins:"file",proclamation:"award",tableau:"chart"};
+const HERO='<svg viewBox="0 0 240 150"><defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2748c9"/><stop offset="1" stop-color="#7a4fe0"/></linearGradient></defs><circle cx="198" cy="38" r="24" fill="#f2a516"/><circle cx="40" cy="30" r="9" fill="#0f9d8a" opacity=".85"/><rect x="28" y="72" width="134" height="62" rx="5" fill="url(#hg)"/><polygon points="18,74 95,34 172,74" fill="#1b2f8f"/><circle cx="95" cy="60" r="7" fill="#f2a516"/><rect x="85" y="98" width="20" height="36" rx="3" fill="#fff"/><rect x="42" y="88" width="18" height="18" rx="3" fill="#fff" opacity=".9"/><rect x="130" y="88" width="18" height="18" rx="3" fill="#fff" opacity=".9"/><path d="M178 112l30-14 30 14-30 14z" fill="#151a33"/><path d="M190 120v12c10 6 24 6 36 0v-12" fill="none" stroke="#151a33" stroke-width="5"/><rect x="0" y="134" width="240" height="6" rx="3" fill="#cdd5f5"/></svg>';
+function login(){
+ $("qui").innerHTML="";$("nav").innerHTML="";
+ $("ecnom").textContent=ECOLE.id?ECOLE.nom:"SALVATEUR";$("sub").textContent=ECOLE.id?"Système SALVATEUR":"Système de gestion scolaire";
+ if(!ECOLE.id){$("app").innerHTML=`<section><div class="hero">${HERO}</div><h2>${ic("school")} Bienvenue sur SALVATEUR</h2><p class="mut">Entrez le code de votre école pour accéder à son espace.</p><input id="ec" placeholder="Code de l’école (ex. tupendane-wote)" autocapitalize="none"> <button onclick="aller()">Accéder</button></section>`;return}
+ $("app").innerHTML=`<section><div class="hero">${HERO}</div><h2>${ic("shield")} Connexion${ECOLE.id==="_"?"":" : "+esc(ECOLE.nom)}</h2><input id="id" placeholder="Identifiant" autocapitalize="none"> <input id="code" type="password" placeholder="Code"> <button onclick="entrer()">Se connecter</button></section>`;
+}
+function aller(){const v=$("ec").value.trim().toLowerCase();if(v)location.href=location.pathname+"?e="+encodeURIComponent(v)}
+function onglets(){
+ if(user.ecole==="_")return[["ecoles","Écoles"]];
+ const A=[["saisie","Saisie"],["bulletins","Bulletins"],["proclamation","Classement"],["tableau","Tableau"]];
+ return user.admin?[["gestion","Gestion"],...A]:mesClasses().length?A:[["saisie","Saisie"]];
+}
+function page(){
+ const sup=user.ecole==="_";
+ $("ecnom").textContent=sup?"SALVATEUR":(ECOLE.nom||"SALVATEUR");$("sub").textContent=sup?"Administration générale":"Système SALVATEUR";
+ $("qui").innerHTML=`<span class="who"><span class="nm">${esc(user.nom)}</span><small id="stat"></small></span><button class="ib" title="Actualiser" onclick="actualiser()">${ic("refresh")}</button><button class="ib" title="Mon code" onclick="changerCode()">${ic("key")}</button><button class="ib" title="Quitter" onclick="sortir()">${ic("logout")}</button>`;majEtat();
+ if(user.must){$("nav").innerHTML="";return ecranCode()}
+ const T=onglets();if(!T.some(x=>x[0]===vue.onglet))vue.onglet=T[0][0];const o=vue.onglet;
+ $("nav").innerHTML=T.length>1?T.map(([k,t])=>`<button class="${o===k?"on":""}" onclick="vue.onglet='${k}';page();scrollTo(0,0)">${ic(NAVIC[k])}<span>${t}</span></button>`).join(""):"";
+ $("app").innerHTML=({ecoles:superPage,gestion:admin,saisie,bulletins,proclamation,tableau}[o])();
+}
+function proclamation(){
+ const cl=vue.classe,i=vue.col||0,a=analyse(cl,i);
+ if(!a.els.length||!a.cours.length)return `<section>${choix()}<p class="mut">La classe ${esc(cl)} n’a pas encore d’élèves ou de cours.</p></section>`;
+ const tri=a.ok.slice().sort((x,y)=>y.t-x.t||x.e.nom.localeCompare(y.e.nom)),pl=r=>1+a.ok.filter(o=>o.t>r.t).length;
+ const med=[["🥈","#8a94b8",1],["🥇","#f2a516",0],["🥉","#c9773c",2]].filter(m=>tri[m[2]]).map(([e,c,n])=>`<div style="background:${c};padding-top:${n===0?30:14}px"><b>${e}</b>${esc(tri[n].e.nom)}<small>${tri[n].p.toFixed(1)} %</small></div>`).join("");
+ return `<section>${choix()}<h2>${ic("award")} Proclamation : ${esc(cl)}, ${COLS[i]}${db.ecole.annee?" ("+esc(db.ecole.annee)+")":""}</h2><div class="podium">${med}</div><div class="scroll"><table><tr><th>Place</th><th>Élève</th><th>Total /${a.M*FACT[i]}</th><th>%</th><th>Mention</th></tr>${tri.map(r=>`<tr><td><b>${pl(r)}</b></td><td>${esc(r.e.nom)}</td><td>${r.t}</td><td>${r.p.toFixed(1)}</td><td>${mention(r.p)}</td></tr>`).join("")}${a.rows.filter(r=>r.p===null).map(r=>`<tr><td>—</td><td>${esc(r.e.nom)}</td><td colspan="3" class="mut">Cotes incomplètes</td></tr>`).join("")}</table></div></section>`;
+}
+const bar=(l,v,t,m=100,k="")=>`<div class="b"><span title="${l}">${l}</span><div class="tr"><i class="${k}" style="width:${m?Math.min(100,100*v/m):0}%"></i></div><em>${t}</em></div>`;
+const bk=v=>v>=db.seuils.reussite?"ok":"ko";
+function donut(P,T){
+ const R=42,C=2*Math.PI*R;let o=0;
+ return `<svg viewBox="0 0 120 120" class="donut"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--bd)" stroke-width="16"/>${P.map(([l,n,c])=>{const L=T?C*n/T:0,x=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=L;return x}).join("")}<text x="60" y="60" text-anchor="middle" class="dn">${T}</text><text x="60" y="73" text-anchor="middle" class="dl">élèves évalués</text></svg>`;
+}
+function ligne(V,L){
+ const W=300,H=140,p=26,n=V.length,X=i=>p+i*(W-2*p)/(n-1),Y=v=>H-p-(H-2*p)*v/100,pts=V.map((v,i)=>v===null?null:[X(i),Y(v)]).filter(Boolean);
+ return `<svg viewBox="0 0 ${W} ${H}" class="line">${[0,50,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--bd)" ${g===50?'stroke-dasharray="4"':""}/><text x="2" y="${Y(g)+3}">${g}</text>`).join("")}${pts.length>1?`<polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>`:""}${V.map((v,i)=>v===null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="var(--ac)"/><text x="${X(i)}" y="${Y(v)-8}" text-anchor="middle" style="fill:var(--tx);font-weight:700">${v.toFixed(0)}</text>`).join("")}${L.map((l,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${l}</text>`).join("")}</svg>`;
+}
+const kpi=(i,c,v,t)=>`<div class="kpi"><div class="ki" style="background:${c}">${ic(i)}</div><div><b>${v}</b><small>${t}</small></div></div>`;
+function tableau(){
+ const i=vue.col||0,B={0:"P1",1:"P2",2:"Ex1",4:"P3",5:"P4",6:"Ex2"},R=db.seuils.reussite;
+ const info=mesClasses().filter(c=>liste(c).length&&db.cours.some(x=>x.classe===c)).map(c=>{
+  const a=analyse(c,i),n=a.ok.length,m=n?a.ok.reduce((s,r)=>s+r.p,0)/n:0,ok=a.ok.filter(r=>r.p>=R).length;
+  let sai=null;if(B[i]){const att=a.cours.length*a.els.length,got=a.cours.reduce((s,x)=>s+a.els.filter(e=>db.notes[e.k+x.k+B[i]]!==undefined).length,0);sai=Math.round(100*got/att)}
+  return{c,a,n,m,ok,sai};
+ });
+ if(!info.length)return `<section>${choix()}<div class="hero">${HERO}</div><p class="mut" style="text-align:center">Ajoutez des élèves et des cours pour voir le tableau de bord.</p></section>`;
+ const sel=info.find(x=>x.c===vue.classe)||info[0],T={};
+ info.forEach(x=>x.a.perCours.forEach(({c,s,m})=>{if(!m)return;const k=c.prof||"";T[k]=T[k]||{s:0,m:0};T[k].s+=s;T[k].m+=m}));
+ const nom=k=>(db.profs.find(p=>p.id===k)||{nom:"Non attribué"}).nom;
+ const tot=info.reduce((s,x)=>s+x.n,0),nel=info.reduce((s,x)=>s+x.a.els.length,0),moy=tot?info.reduce((s,x)=>s+x.m*x.n,0)/tot:0,rea=tot?100*info.reduce((s,x)=>s+x.ok,0)/tot:0;
+ const MC=["#e5484d","#f2a516","#0f9d8a","#2748c9","#7a4fe0"],cnt=MENT.map(t=>sel.a.ok.filter(r=>mention(r.p)===t).length);
+ const evo=[0,1,2,4,5,6].map(j=>{const a=analyse(sel.c,j),n=a.ok.length;return n?a.ok.reduce((s,r)=>s+r.p,0)/n:null});
+ return `<section>${choix()}<h2>${ic("chart")} ${user.admin?"Tableau de bord de l’école":"Mes classes"} : ${COLS[i]}</h2><div class="kpis">${kpi("users","linear-gradient(135deg,#2748c9,#6f8bff)",nel,"Élèves")}${kpi("check","linear-gradient(135deg,#0f9d8a,#38d6b8)",tot,"Élèves évalués")}${kpi("percent","linear-gradient(135deg,#f2a516,#ffcf6b)",tot?moy.toFixed(1)+" %":"—","Moyenne générale")}${kpi("trend","linear-gradient(135deg,#7a4fe0,#a98bff)",tot?rea.toFixed(0)+" %":"—","Taux de réussite")}</div>
+<div class="scroll"><table><tr><th>Classe</th><th>Élèves</th><th>Évalués</th><th>Moyenne</th><th>Réussite</th><th>Saisie</th></tr>${info.map(x=>`<tr><td><b>${x.c}</b></td><td>${x.a.els.length}</td><td>${x.n}</td><td>${x.n?x.m.toFixed(1)+" %":"—"}</td><td>${x.n?(100*x.ok/x.n).toFixed(0)+" %":"—"}</td><td>${x.sai===null?"—":x.sai+" %"}</td></tr>`).join("")}</table></div></section>
+<section><h2>${ic("award")} Mentions : ${sel.c}</h2><div class="row">${donut(MENT.map((t,j)=>[t,cnt[j],MC[j]]),sel.n)}<div class="leg">${MENT.map((t,j)=>`<div><i style="background:${MC[j]}"></i>${t} : <b>${cnt[j]}</b></div>`).join("")}</div></div></section>
+<section><h2>${ic("trend")} Évolution de la moyenne : ${sel.c}</h2>${ligne(evo,["P1","P2","Ex1","P3","P4","Ex2"])}<p class="mut" style="margin:0;font-size:.75rem">Ligne pointillée : 50 %.</p></section>
+<section><h2>${ic("school")} Moyenne par classe</h2>${info.map(x=>bar(x.c,x.m,x.n?x.m.toFixed(1)+" %":"—",100,x.n?bk(x.m):"")).join("")}</section>
+<section><h2>${ic("users")} Performance par enseignant</h2>${Object.keys(T).map(k=>{const v=100*T[k].s/T[k].m;return bar(esc(nom(k)),v,v.toFixed(1)+" %",100,bk(v))}).join("")||'<p class="mut">Aucune cote saisie pour cette période.</p>'}</section>
+<section><h2>${ic("book")} Performance par cours : ${sel.c}</h2>${sel.a.perCours.filter(x=>x.m).map(x=>{const v=100*x.s/x.m;return bar(esc(x.c.nom),v,v.toFixed(1)+" %",100,bk(v))}).join("")||'<p class="mut">Aucune cote saisie.</p>'}</section>`;
+}
+/* ---- administration générale ---- */
+const lienEcole=id=>location.origin+location.pathname.replace(/index\.html$/,"")+"?e="+id;
+function superPage(){chargerEcoles();return `<section id="sup"><h2>${ic("school")} Écoles</h2><p class="mut">Chargement…</p></section>`}
+async function chargerEcoles(){
+ try{
+  const L=await api("ecoles_liste",{p_token:tok}),el=$("sup");if(!el)return;
+  el.outerHTML=`<section id="sup"><h2>${ic("school")} Écoles (${L.length})</h2>${L.map(e=>`<div class="ecole"><b>${esc(e.nom)}</b> <span class="pill ${e.actif?"":"off"}">${e.actif?"Actif":"Suspendu"}</span><br><small class="mut">${esc(lienEcole(e.id))}</small><br><small>${e.eleves} élèves · ${e.profs} enseignants · ${e.cotes} cotes</small><br><button class="sec" onclick="copier('${esc(lienEcole(e.id))}')">Copier le lien</button> <button class="sec" onclick="statutEcole('${e.id}',${!e.actif})">${e.actif?"Suspendre":"Réactiver"}</button> <button class="sec" onclick="resetPrefet('${e.id}')">Code du préfet</button> <button class="sec" onclick="exporterEcole('${e.id}')">${ic("download")} Sauvegarde</button></div>`).join("")||'<p class="mut">Aucune école pour le moment.</p>'}</section>
+<section><h2>${ic("plus")} Nouvelle école</h2><input id="sn" placeholder="Nom de l’école"> <input id="ss" placeholder="Code (ex. tupendane-wote)" autocapitalize="none"> <input id="sc" placeholder="Code provisoire du préfet"> <button onclick="creerEcole()">Créer l’école</button><p class="mut">Le préfet se connecte avec l’identifiant <b>prefet</b> et choisit ensuite son propre code.</p></section>`;
+ }catch(e){msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e))}
+}
+const erreurReseau=e=>msg(reseau(e)?"Pas de connexion internet.":"Erreur : "+(e.message||e));
+function copier(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg("Lien copié."),()=>msg("Copiez le lien à la main : "+t))}
+async function creerEcole(){
+ const n=$("sn").value.trim(),sl=$("ss").value.trim().toLowerCase(),c=$("sc").value;
+ if(!n||!sl||!c)return msg("Remplissez le nom, le code de l’école et le code provisoire.");
+ try{const r=await api("ecole_creer",{p_token:tok,p_id:sl,p_nom:n,p_code:c});
+  if(r.erreur)return msg(({id:"Code d’école : 2 à 40 caractères (minuscules, chiffres, tiret).",existe:"Ce code d’école existe déjà.",court:"Le code provisoire doit avoir 4 caractères au moins.",nom:"Nom trop court."})[r.erreur]||"Erreur.");
+  msg("École créée.");chargerEcoles()}catch(e){erreurReseau(e)}
+}
+async function statutEcole(id,a){try{await api("ecole_statut",{p_token:tok,p_id:id,p_actif:a});chargerEcoles()}catch(e){erreurReseau(e)}}
+async function resetPrefet(id){const c=prompt("Nouveau code provisoire du préfet de "+id+" (4 caractères minimum) :");if(!c)return;try{const r=await api("prefet_code",{p_token:tok,p_id:id,p_code:c});msg(r.erreur?"Code trop court.":"Code provisoire enregistré.")}catch(e){erreurReseau(e)}}
+function telechargerJSON(d,nom){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+async function exporterEcole(id){try{const d=await api("exporter",{p_token:tok,p_ecole:id||null});telechargerJSON(d,"sauvegarde-"+(id||ECOLE.id)+"-"+new Date().toISOString().slice(0,10)+".json");msg("Sauvegarde téléchargée.")}catch(e){erreurReseau(e)}}
+function sauvForm(){return `<section><h2>${ic("download")} Sauvegarde et journal</h2><p class="mut">Téléchargez une copie de toutes les données de l’école à chaque fin de période.</p><button onclick="exporterEcole('')">${ic("download")} Sauvegarder les données</button> <button class="sec" onclick="voirJournal()">Voir le journal</button><div id="jr"></div></section>`}
+async function voirJournal(){try{const L=await api("journal_lire",{p_token:tok});$("jr").innerHTML=L.length?`<div class="scroll"><table><tr><th>Date</th><th>Qui</th><th>Modification</th></tr>${L.map(x=>`<tr><td>${new Date(x.quand).toLocaleString("fr-FR")}</td><td>${esc(x.qui)}</td><td style="text-align:left">${esc(x.action)} : ${esc(x.detail)}</td></tr>`).join("")}</table></div>`:'<p class="mut">Journal vide.</p>'}catch(e){erreurReseau(e)}}
+async function demarrer(){
+ const q=(new URLSearchParams(location.search).get("e")||"").toLowerCase().trim();
+ try{const r=await api("ecole_info",{p_ecole:q,p_host:location.hostname});
+  if(r&&r.id){ECOLE=r;try{localStorage.setItem("ecole_"+r.id,JSON.stringify(r))}catch(e){}}
+  else if(q)msg("École introuvable : vérifiez le lien.");
+ }catch(e){if(reseau(e)&&q){try{ECOLE=JSON.parse(localStorage.getItem("ecole_"+q)||"{}")}catch(x){}}else if(!reseau(e))msg("Erreur : "+(e.message||e))}
+ try{const s=JSON.parse(localStorage.getItem("sess")||"null");if(s&&s.tok&&s.user&&ECOLE.id&&s.user.ecole===ECOLE.id){tok=s.tok;user=s.user;return ouvrir()}}catch(e){}
+ login();
+}
+window.addEventListener("online",()=>{hors=false;flush();majEtat()});
+window.addEventListener("offline",majEtat);
+demarrer();
+</script>
+</body>
+</html>
